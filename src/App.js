@@ -8,7 +8,7 @@ const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
   'https://merciless-admiral-rag-gpt-backend.hf.space'
 ).replace(/\/$/, '');
-
+//Testing for git status
 const WELCOME_ORB_IMAGE = process.env.REACT_APP_WELCOME_IMAGE || `${process.env.PUBLIC_URL}/welcome-orb.svg`;
 
 // ── TYPEWRITER HOOK ──────────────────────────────────────────────

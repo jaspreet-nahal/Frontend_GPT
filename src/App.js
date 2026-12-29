@@ -8,7 +8,6 @@ import {
   FileText,
   Moon,
   RefreshCcw,
-  Send,
   Square,
   Sun,
   Timer,
@@ -755,7 +754,7 @@ function ChatPage() {
                 disabled={!input.trim() || overLimit || healthStatus !== 'online'}
                 aria-label="Send question"
               >
-                <Send size={20} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUp size={20} strokeWidth={2.1} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -924,13 +923,15 @@ function MetricPanel() {
             </p>
             <h3>{metric.label}</h3>
             <p className="metric-note">{metric.note}</p>
-            <a href={site.paper.href} target="_blank" rel="noopener noreferrer">
-              Paper abstract <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-            </a>
           </article>
         ))}
       </div>
-      <p className="metrics-source">All figures are reported in the <a href={site.paper.href} target="_blank" rel="noopener noreferrer">paper abstract</a>.</p>
+      <p className="metrics-source">
+        All figures are reported in the{' '}
+        <a href={site.paper.href} target="_blank" rel="noopener noreferrer">
+          paper abstract <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+        </a>.
+      </p>
     </div>
   );
 }
@@ -1211,10 +1212,10 @@ function LandingPage() {
           <figure className="reply-evidence scroll-reveal">
             <div className="reply-image-frame">
               <img
-                src="/everydaygpt-answer-capture.png"
-                alt="EverydayGPT chat showing the question How do volcanoes form?, the answer, response time, and answer-details control."
-                width="991"
-                height="325"
+                src="/everydaygpt-chat-overview.svg"
+                alt="EverydayGPT chat showing questions about leap years and machine learning, their answers, answer details, and the composer."
+                width="1600"
+                height="820"
                 loading="lazy"
                 decoding="async"
               />

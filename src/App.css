@@ -728,7 +728,6 @@
 }
 
 .text-link,
-.metric-cell a,
 .footer-links a,
 .back-to-top {
   display: inline-flex;
@@ -747,7 +746,6 @@
 }
 
 .text-link:hover,
-.metric-cell a:hover,
 .footer-links a:hover,
 .back-to-top:hover {
   text-decoration: underline;
@@ -862,11 +860,6 @@
   line-height: 1.5;
 }
 
-.metric-cell a {
-  margin-top: auto;
-  font-size: var(--size-label);
-}
-
 .metrics-source {
   margin: 0;
   padding: var(--space-4) var(--space-8);
@@ -876,9 +869,16 @@
 }
 
 .metrics-source a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   color: var(--ink);
   font-weight: 500;
   text-underline-offset: 3px;
+}
+
+.metrics-source a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .visitor-wall {
@@ -1838,19 +1838,23 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
+  border: 1px solid color-mix(in oklab, var(--accent) 82%, var(--ink));
+  border-radius: 16px;
   background: var(--accent);
   color: var(--accent-text);
-  transition: filter 160ms var(--ease), transform 90ms var(--ease);
+  box-shadow: 0 5px 14px color-mix(in oklab, var(--accent) 28%, transparent);
+  transition: filter 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 
 .send-button:hover:not(:disabled) {
   filter: brightness(0.94);
+  box-shadow: 0 7px 18px color-mix(in oklab, var(--accent) 34%, transparent);
+  transform: translateY(-1px);
 }
 
 .send-button:active:not(:disabled) {
-  transform: scale(0.98);
+  box-shadow: 0 2px 7px color-mix(in oklab, var(--accent) 24%, transparent);
+  transform: translateY(0) scale(0.97);
 }
 
 .send-button.stop-button {
